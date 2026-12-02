@@ -355,9 +355,9 @@ html:not(.js) .st-nojs{display:block}
 
 /* ---------- 5 · Arbeitgeber-Pflichten ---------- */
 .pfl-h{position:absolute;left:150px;top:156px}
-.arch{position:absolute;top:330px;width:420px;height:640px;--c:#6E6F76}
-.arch.a1{left:270px;--c:#77787E}.arch.a2{left:750px;--c:#B3182D}.arch.a3{left:1230px;--c:#E15E68}
-.arch-top{height:330px;border-radius:210px 210px 0 0;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c));display:grid;place-items:center;padding-top:40px;box-shadow:0 30px 60px -40px var(--c)}
+.arch{position:absolute;top:330px;width:420px;height:640px;--c:#6E6F76;--c2:#8E8F95}
+.arch.a1{left:270px;--c:#77787E;--c2:#929398}.arch.a2{left:750px;--c:#B3182D;--c2:#C3404F}.arch.a3{left:1230px;--c:#E15E68;--c2:#E7777F}
+.arch-top{height:330px;border-radius:210px 210px 0 0;background:linear-gradient(170deg,var(--c2),var(--c));display:grid;place-items:center;padding-top:40px;box-shadow:0 30px 60px -40px var(--c)}
 .arch-top span{width:230px;height:230px;border-radius:50%;background:#fff;display:grid;place-items:center;font:500 120px/1 var(--serif);color:var(--ink);box-shadow:inset 0 0 0 10px rgba(0,0,0,.04)}
 .arch-body{margin-top:18px;height:292px;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 30px;text-align:center;color:#fff;box-shadow:0 30px 60px -40px var(--c)}
 .arch-body b{font:700 38px/1.18 var(--sans)}
@@ -424,9 +424,8 @@ html:not(.js) .st-nojs{display:block}
 .an-cloud.on .bub{opacity:1;transform:none}
 .bub b{font:500 var(--fs) / 1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bub > span{font:600 var(--ls) / 1.2 var(--sans);max-width:82%;margin-top:.4em;opacity:.92}
-.bub i{position:absolute;inset:0;border-radius:50%;animation:bubFloat var(--fl) ease-in-out infinite;pointer-events:none}
 .an-cloud.on .bub{animation:bubFloat var(--fl) ease-in-out calc(var(--dl) + 1.2s) infinite}
-@keyframes bubFloat{50%{translate:0 -10px}}
+@keyframes bubFloat{50%{transform:translateY(-10px)}}
 .bub.soft{background:radial-gradient(circle at 34% 28%,#fff 0%,#F7E3E6 100%);color:var(--red-dk);box-shadow:0 26px 40px -26px rgba(140,20,40,.5),0 0 0 1px rgba(216,32,52,.15)}
 
 /* ---------- 9 · Geschäftsführerversorgung ---------- */
@@ -561,11 +560,12 @@ html:not(.js) .st-nojs{display:block}
 .bkv-ring{position:absolute;inset:0;animation:spin 90s linear infinite}
 .bkv-ring::before{content:"";position:absolute;left:50%;top:50%;width:540px;height:540px;margin:-270px 0 0 -270px;border-radius:50%;border:2px dashed rgba(216,32,52,.25)}
 .orb{position:absolute;left:50%;top:50%;width:0;height:0}
-.orb > span{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:34px;background:#fff;width:max-content;max-width:240px;font:700 18px/1.15 var(--sans);color:var(--ink);box-shadow:0 14px 30px -16px rgba(0,0,0,.45);animation:spin 90s linear infinite reverse}
+.orb > span{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:34px;background:#fff;width:max-content;max-width:240px;font:700 18px/1.15 var(--sans);color:var(--ink);box-shadow:0 14px 30px -16px rgba(0,0,0,.45);animation:spinBack 90s linear infinite}
 .orb .ico{flex:none;width:42px;height:42px;padding:9px;border-radius:50%;background:rgba(216,32,52,.1);color:var(--red)}
 .orb{opacity:0;transition:opacity .5s var(--out)}
 .bkv-orbit.in .orb{opacity:1;transition-delay:calc(.6s + var(--i)*.1s)}
-@keyframes spin{to{rotate:360deg}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinBack{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
 .bkv-stats{position:absolute;left:150px;width:1560px;top:800px;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:26px}
 .bs{display:flex;align-items:center;gap:22px;height:160px;padding:0 30px;background:#fff;border-radius:24px;box-shadow:0 30px 60px -36px rgba(30,10,15,.45)}
 .bs i{flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:rgba(216,32,52,.1);color:var(--red)}
@@ -635,6 +635,15 @@ html:not(.js) .st-nojs{display:block}
 
 @media (prefers-reduced-motion:reduce){.bkv-ring,.orb>span,.gk-spin,.kt-ring,.bub,.bdg img{animation:none!important}}
 body.lite .bkv-ring,body.lite .orb>span,body.lite .gk-spin,body.lite .kt-ring,body.lite .an-cloud .bub,body.lite .bdg img,body.lite .pa-stat::after{animation:none!important}
+
+/* ---------- Tablet & Handy ---------- */
+/* Dauer-Animationen nur auf der sichtbaren Folie laufen lassen (spart Akku und Grafikleistung) */
+.slide:not(.active):not(.leaving) *{animation-play-state:paused!important}
+/* Weichere, günstigere Schatten auf Touch-Geräten */
+@media (pointer:coarse){
+  .ag-c,.vo-c,.kpi,.vt,.bs,.bdg,.dn-panel,.tan-r,.gf-viz,.nw-doc,.bkv-pts li,.kt-c,.orb > span{box-shadow:0 14px 28px -18px rgba(30,10,15,.45),0 0 0 1px rgba(0,0,0,.05)!important}
+  .bdg::after,.pa-stat::after{display:none}
+}
 
 </style>
 </head>
